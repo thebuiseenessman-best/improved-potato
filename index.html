@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amin Cyberpunk Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sacramento&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+:root{ --glow:#00f0ff; --shadow:#ff0077; }
+*{margin:0; padding:0; box-sizing:border-box;}
+html, body {width:100%; height:100%; font-family:'Orbitron', sans-serif; overflow:hidden;}
+
+/* پس‌زمینه */
+.bg{
+  position:fixed; inset:0;
+  background:url('cyperpunk.jpg') no-repeat center center/cover;
+  z-index:-1;
+}
+
+/* لایه محتوا */
+.ui{
+  position:relative;
+  width:100%; height:100%;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:4vmin; z-index:1;
+}
+
+.left, .right{ width:25%; max-width:400px; }
+.left{text-align:left;} .right{text-align:right;}
+
+h1, h2, p {transition: all 0.2s ease;}
+h1{
+  font-family:'Sacramento', cursive;
+  font-size: clamp(40px, 6vmin, 80px);
+  color:var(--glow);
+  text-shadow:0 0 5px var(--glow), 0 0 20px var(--glow), 0 0 40px var(--shadow);
+  margin-bottom:1vmin;
+}
+h2, p{color:#111; text-shadow:1px 1px 6px #000;}
+h1:hover, h2:hover, p:hover {
+  color: var(--glow);
+  text-shadow: 0 0 5px var(--glow), 0 0 15px var(--glow), 0 0 30px var(--shadow);
+}
+
+/* دکمه‌ها */
+.buttons{display:flex; flex-direction:column; gap:15px; align-items:center;}
+.buttons a{
+  background:#000; color:#fff; padding:12px 28px; border-radius:30px;
+  font-size:1rem; font-weight:bold; text-decoration:none; text-align:center;
+  box-shadow:0 0 10px var(--glow), 0 0 20px var(--shadow);
+  transition:all 0.3s ease;
+  animation: glowPulse 3s infinite;
+}
+.buttons a:hover{
+  color:var(--glow); background:#111;
+  box-shadow:0 0 15px var(--glow), 0 0 40px var(--glow), 0 0 60px var(--shadow);
+  transform: translateY(-5px) scale(1.1);
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--glow), 0 0 20px var(--shadow); }
+  50% { box-shadow: 0 0 20px var(--glow), 0 0 40px var(--shadow); }
+}
+
+/* آیکون‌ها */
+.fa, .fab, .fas{ color:white; font-size:1.2rem; transition:all 0.3s ease; }
+.fa:hover, .fab:hover, .fas:hover{
+  color:cyan; text-shadow:0 0 10px cyan, 0 0 20px cyan, 0 0 40px cyan;
+  transform:scale(1.3);
+}
+
+/* مکان‌نمای نئونی */
+.cursor{
+  position:fixed; width:20px; height:20px; border-radius:50%;
+  background:var(--glow);
+  box-shadow:0 0 12px var(--glow), 0 0 30px var(--shadow);
+  pointer-events:none; transform:translate(-50%,-50%);
+  mix-blend-mode:screen; z-index:1000;
+}
+
+/* افکت سه‌بعدی روی متن‌ها */
+.tilt{will-change: transform; transform-style: preserve-3d;}
+
+/* ذرات نور */
+.particle {
+  position: fixed;
+  width: 4px; height: 4px;
+  background: var(--glow);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 10s infinite linear;
+}
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-50px) translateX(20px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+/* افکت تایپ شدن */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--glow);
+  animation: typing 4s steps(30, end) infinite alternate;
+}
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+#loading {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeOut 3s ease forwards;
+  animation-delay: 2s;
+}
+
+.neon-text {
+  font-size: 4rem;
+  color: cyan;
+  text-shadow: 0 0 10px cyan, 0 0 20px cyan, 0 0 40px cyan;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 20px cyan; }
+  50% { text-shadow: 0 0 20px cyan, 0 0 40px cyan, 0 0 80px cyan; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+</style>
+</head>
+<body>
+<div id="loading">
+  <h1 class="neon-text">𝒜𝓂𝒾𝓃</h1>
+</div>
+<div class="bg"></div>
+<div class="cursor"></div>
+
+<div class="ui">
+  <div class="left tilt">
+    <h1>Amin</h1>
+    <h2>Web Developer & Designer</h2>
+    <p><i class="fas fa-guitar"> Guitarist</i></p>
+    <p><i class="fas fa-laptop-code"> Developer</i></p>
+    <h1 class="typewriter">"The future is written in code"</h1>
+  </div>
+
+  <div class="right tilt">
+    <h2>Projects</h2>
+    <p>Coming Soon...</p>
+    <p>音楽と技術 — "Music & Technology"</p>
+    <h1>Contact</h1>
+    <div class="buttons">
+      <a href="https://instagram.com/me_amiin"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="https://t.me/Whiteryder"><i class="fab fa-telegram"></i> Telegram</a>
+      <a href="about.html"><i class="fas fa-user"></i> About Me</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const cursor = document.querySelector('.cursor');
+const bg = document.querySelector('.bg');
+const tilts = document.querySelectorAll('.tilt');
+
+// حرکت موس + افکت زنده
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+
+  let moveX = (e.clientX / window.innerWidth  - 0.5) * 20;
+  let moveY = (e.clientY / window.innerHeight - 0.5) * 20;
+  bg.style.backgroundPosition = `calc(50% + ${moveX}px) calc(50% + ${moveY}px)`;
+
+  const nx = (e.clientX / window.innerWidth  - 0.5) * 2;
+  const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+  const maxDeg = 10;
+  const rx = (-ny * maxDeg).toFixed(2);
+  const ry = ( nx * maxDeg).toFixed(2);
+
+  tilts.forEach(el => {
+    el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+});
+
+// برگرداندن نرم به حالت عادی وقتی موس خارج می‌شود
+window.addEventListener('mouseout', () => {
+  tilts.forEach(el => {
+    el.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+  });
+});
+
+// ذرات نور تصادفی
+for(let i=0; i<20; i++){
+  let p = document.createElement('div');
+  p.className = 'particle';
+  p.style.top = Math.random()*100 + '%';
+  p.style.left = Math.random()*100 + '%';
+  p.style.animationDuration = (5 + Math.random()*5) + 's';
+  document.body.appendChild(p);
+}
+</script>
+<script>
+window.addEventListener("load", () => {
+  const loader = document.getElementById("loading");
+  setTimeout(() => {
+    loader.style.display = "none";
+  }, 3000);
+});
+</script>
+</body>
+</html

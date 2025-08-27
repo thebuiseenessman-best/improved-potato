@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me - Amin</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      background: url("cyper.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .card {
+      width: 380px;
+      height: 520px;
+      perspective: 1000px;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s ease;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+      position: relative;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      backface-visibility: hidden;
+    }
+
+    /* جلو کارت = عکس */
+    .card-front {
+      background: url("amin.jpg") no-repeat center center/cover;
+    }
+
+    /* پشت کارت = متن با افکت */
+    .card-back {
+      background: rgba(0, 0, 30, 0.95);
+      color: cyan;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      transform: rotateY(180deg);
+      text-align: center;
+      box-shadow: inset 0 0 25px cyan;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+      text-shadow: 0 0 15px cyan, 0 0 30px blue;
+      z-index: 2;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-shadow: 0 0 10px cyan, 0 0 25px blue;
+      z-index: 2;
+    }
+
+    /* افکت بارون */
+    .rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("https://i.ibb.co/wg5VtL1/rain.gif") repeat;
+      opacity: 0.2;
+      z-index: 1;
+    }
+
+    /* افکت ذرات */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particles span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: cyan;
+      border-radius: 50%;
+      animation: float 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); }
+      100% { transform: translateY(-10vh) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="card-inner">
+      <div class="card-front"></div>
+      <div class="card-back">
+        <div class="rain"></div>
+        <div class="particles" id="particles"></div>
+        <h2>Amin Ebrahimi</h2>
+        <p>
+          Hello, my name is Amin Ebrahimi.  
+          I am 20 years old from Iran.  
+          A singer, guitarist, and passionate about programming.  
+          This is my first project and portfolio.  
+          Clean work and customer satisfaction are my top priorities.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+    card.addEventListener("click", () => {
+      card.classList.toggle("flipped");
+    });
+
+    // ساخت ذرات
+    const particles = document.getElementById("particles");
+    for (let i = 0; i < 40; i++) {
+      const span = document.createElement("span");
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = (3 + Math.random() * 4) + "s";
+      particles.appendChild(span);
+    }
+  </script>
+
+</body>
+</html>
